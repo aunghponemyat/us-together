@@ -77,33 +77,51 @@ button:focus-visible {
   background-color: #1e1e2f;
 } */
 
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
   margin: 0;
-  padding: 0;
-  
+}
+
+body {
+  overflow: hidden;
+  background: #132218;
 }
 
 .main {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: clamp(1rem, 4vw, 3rem);
 }
 
 .message-container {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  padding: 30px;
-  backdrop-filter: blur(5px);
+  position: relative;
   z-index: 2;
+  width: min(100%, 54rem);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
   text-align: center;
+  background: rgba(19, 38, 27, 0.56);
+  border: 1px solid rgba(255, 244, 209, 0.38);
+  border-radius: clamp(1.25rem, 4vw, 2rem);
+  box-shadow: 0 1.25rem 3.5rem rgba(2, 10, 5, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-
 
 .message {
   font-family: "EB Garamond", serif;
@@ -111,26 +129,20 @@ button:focus-visible {
   font-weight: 400;
   font-style: normal;
   text-align: center;
-  color: #fff;
-  text-shadow: 2px 2px 8px #000;
-  z-index: 2;
-
-
-  span {
-    font-style: oblique;
-    color: rgba(243, 190, 17, 0.8)
-  }
+  color: #fffaf0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
 }
 
-.main video {
+.message span {
+  font-style: oblique;
+  color: #f5cf72;
+}
+
+.background-video {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: auto;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  min-width: 100%;
-  min-height: 100%;
-  transform: translate(-50%, -50%);
   object-fit: cover;
   z-index: 0;
 }
@@ -146,10 +158,46 @@ img:not(.heart) {
   pointer-events: none;
 }
 
-.heart {
-  display: inline-block;
-  animation: pulse 2s infinite ease-in-out;
+.message-prompt {
+  margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+  font-family: Calibri, sans-serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.55rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.couple-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 0.75rem);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1;
+}
+
+.heart-button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: clamp(3.5rem, 15vw, 6.25rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.heart-button:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.heart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: pulse 2s infinite ease-in-out;
 }
 
 /* Pulse keyframes */
@@ -162,11 +210,39 @@ img:not(.heart) {
 
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,.6);
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 17, 8, 0.65), rgba(18, 35, 20, 0.42));
   z-index: 1;
+}
 
+.anniversary-date {
+  margin-top: clamp(1rem, 3vw, 1.5rem);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+}
+
+.relationship-timer {
+  max-width: 100%;
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 3.5vw, 1.75rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.relationship-timer span {
+  display: inline;
+}
+
+@media (max-width: 420px) {
+  .main {
+    align-items: center;
+    padding: 0.875rem;
+  }
+
+  .message-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .couple-names {
+    gap: 0.15rem;
+  }
 }
