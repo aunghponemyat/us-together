@@ -25,7 +25,7 @@ const RelationshipTimer = ({ startDate }) => {
     return () => clearInterval(interval);
   }, [startDate]);
 
-  return <h1 style={{ marginTop: "10px", width: "1000px", alignContent: "center", alignItems: "center" }}>TOGETHER FOR {timeTogether}</h1>;
+  return <p className="relationship-timer">Together for <span>{timeTogether}</span></p>;
 };
 
 export default RelationshipTimer;

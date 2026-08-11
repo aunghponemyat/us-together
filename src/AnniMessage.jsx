@@ -19,20 +19,20 @@ const AnniversaryMessage = ({ startDate }) => {
   };
   return (
     <div className="message">
-      <h2 style={{ fontFamily: "Calibri", fontSize: "30px", marginLeft: "30px", marginBottom: "20px", alignContent: "center"}}>Click the Heart</h2>
-      <h1 style={{ fontSize: "48px", marginBottom: "12px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+      <p className="message-prompt">Click the heart</p>
+      <h1 className="couple-names">
         <span>Reiner</span>
-        <img className="heart" src="/images/heart.png" alt="heart" onClick={handleHeartClick} style={
-          {
-            width: "100px",
-            height: "100px",
-            paddingLeft: "10px",
-            paddingRight: "10px"
-          }}
-        />
+        <button
+          className="heart-button"
+          type="button"
+          onClick={handleHeartClick}
+          aria-label={isPlaying ? "Pause our song" : "Play our song"}
+        >
+          <img className="heart" src="/images/heart.png" alt="" />
+        </button>
         <span>Eris</span>
       </h1>
-      <h1> Since April 28th 2025</h1>
+      <p className="anniversary-date">Since April 28th, 2025</p>
       <RelationshipTimer startDate={startDate} />
     </div>
   );

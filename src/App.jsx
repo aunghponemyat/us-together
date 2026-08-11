@@ -14,7 +14,7 @@ function App() {
   return (
     <div className="main">
       <div className="overlay"></div>
-      <video src={leavesFall} autoPlay muted loop preload="auto"/>
+      <video className="background-video" src={leavesFall} autoPlay muted loop playsInline preload="auto" />
       <div className="message-container">
         <AnniversaryMessage startDate={startDate} />
       </div>
